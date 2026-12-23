@@ -79,7 +79,7 @@
       sagen('Das Passwort wurde geändert.');
     }
     $('form').hidden = false;
-    $('tipp').hidden = !matchMedia('(pointer: coarse)').matches || matchMedia('(display-mode: standalone)').matches;
+    $('tipp').hidden = !matchMedia('(pointer: coarse)').matches || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
     $('form').onsubmit = async (e) => {
       e.preventDefault();
       $('knopf').disabled = true;
