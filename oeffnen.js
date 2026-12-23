@@ -1,6 +1,8 @@
 // Öffnet die verschlüsselte App: app.bin laden, Siegel prüfen, entschlüsseln und auf dem Gerät ablegen.
 // Das Gerät merkt sich nur den abgeleiteten Schlüssel (nicht auslesbar), nie das Passwort.
 {
+  // iPhone in Safari: Symbole, die ab jetzt angelegt werden, tragen eine Kennung (rand.js)
+  if (navigator.standalone === false && !location.search) history.replaceState(history.state, '', './?oben');
   const RUNDEN = 600000, $ = (id) => document.getElementById(id);
   const ART = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', ico: 'image/x-icon', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
   const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
