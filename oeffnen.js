@@ -49,6 +49,8 @@
     for (const n of await caches.keys()) if (n.startsWith('tobel-app-') && n !== `tobel-app-${stand}`) await caches.delete(n);
     return true;
   }
+  // Ohne diesen Helfer lässt sich die App nicht vom Gerät aus öffnen; manche Browser sperren ihn, etwa im privaten Modus
+  const helfer = navigator.serviceWorker?.register('sw.js', { updateViaCache: 'none' }).then(() => true, (e) => { console.error(e); return false; });
   const neuLaden = async () => { await navigator.serviceWorker.ready; location.reload(); };
 
   // In der offenen App: nach einer neuen Fassung schauen
@@ -67,7 +69,7 @@
 
   async function sperrseite() {
     const sagen = (t) => { $('meldung').textContent = t; };
-    if (!navigator.serviceWorker || !globalThis.caches || !crypto.subtle || !globalThis.DecompressionStream) return sagen('Bitte in Safari oder Chrome öffnen.');
+    if (!globalThis.caches || !crypto.subtle || !globalThis.DecompressionStream || !await helfer) return sagen('Hier lässt sich Tobel nicht öffnen. Bitte Safari oder Chrome verwenden, nicht im privaten Modus.');
     const k = await merken('readonly', (s) => s.get('k')).catch(() => null);
     if (k) { // schon freigeschaltet, nur die Dateien fehlen
       sagen('Wird geladen');
@@ -91,7 +93,6 @@
     };
   }
 
-  navigator.serviceWorker?.register('sw.js', { updateViaCache: 'none' }).catch((e) => console.error(e));
   if ($('form')) sperrseite();
   else {
     const still = () => nachsehen().catch(() => {}); // ohne Netz läuft die vorhandene Fassung weiter
