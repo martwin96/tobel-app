@@ -64,7 +64,7 @@
       return;
     }
     // Am Startbildschirm sofort übernehmen, mitten in einer Tour erst beim nächsten Öffnen
-    if (await einspielen(k, p) && document.documentElement.classList.contains('willkommen')) neuLaden();
+    if (await einspielen(k, p) && document.documentElement.classList.contains('willkommen') && !document.querySelector('#start.schnee')) neuLaden(); // nicht mitten in einer Schneemessung
   }
 
   async function sperrseite() {
