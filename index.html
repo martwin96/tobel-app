@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tobel</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dcd4c8">
+<meta name="apple-mobile-web-app-title" content="Tobel">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 40px; padding: 24px max(16px, env(safe-area-inset-left)); background: #dcd4c8; color: #4b3d33; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+svg { width: min(100%, 560px); color: #3f2818; }
+form, #meldung, #tipp { width: min(100%, 320px); margin: 0; }
+form { display: grid; gap: 10px; }
+form[hidden], #tipp[hidden] { display: none; }
+input { width: 100%; height: 46px; padding: 0 12px; font: 16px ui-monospace, Menlo, Consolas, monospace; color: #27272a; background: #efefee; border: 1px solid #4b3d33; border-radius: 2px; }
+button { height: 46px; font: inherit; text-transform: uppercase; color: #dcd4c8; background: #27272a; border: 0; border-radius: 2px; cursor: pointer; }
+button:disabled { opacity: .6; }
+input:focus-visible, button:focus-visible { outline: 2px solid #27272a; outline-offset: 3px; }
+#meldung { min-height: 1.5em; margin-top: -24px; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 596.3 76" fill="currentColor" role="img" aria-label="Tobel"><path fill-rule="evenodd" d="M23.55 8.00Q23.55 0.00 31.55 0.00L40.55 0.00Q48.55 0.00 48.55 8.00L48.55 17.30Q48.55 21.70 52.95 21.70L86.56 21.70Q91.06 21.70 91.06 26.20L91.06 26.20Q91.06 30.70 86.56 30.70L52.95 30.70Q48.55 30.70 48.55 35.10L48.55 62.60Q48.55 67.00 52.95 67.00L86.56 67.00Q91.06 67.00 91.06 71.50L91.06 71.50Q91.06 76.00 86.56 76.00L31.55 76.00Q23.55 76.00 23.55 68.00L23.55 35.10Q23.55 30.70 19.15 30.70L4.50 30.70Q0.00 30.70 0.00 26.20L0.00 26.20Q0.00 21.70 4.50 21.70L19.15 21.70Q23.55 21.70 23.55 17.30z"/><path fill-rule="evenodd" d="M98.06 36.10Q98.06 21.70 112.46 21.70L206.12 21.70Q220.52 21.70 220.52 36.10L220.52 61.60Q220.52 76.00 206.12 76.00L112.46 76.00Q98.06 76.00 98.06 61.60zM123.06 38.70Q123.06 30.70 131.06 30.70L187.52 30.70Q195.52 30.70 195.52 38.70L195.52 59.00Q195.52 67.00 187.52 67.00L131.06 67.00Q123.06 67.00 123.06 59.00z"/><path fill-rule="evenodd" d="M227.52 39.40Q227.52 35.00 231.92 35.00L330.70 35.00Q338.70 35.00 338.70 43.00L338.70 49.00Q338.70 51.00 339.92 52.59L342.48 55.91Q343.70 57.50 343.70 59.50L343.70 66.75Q343.70 76.00 334.45 76.00L231.92 76.00Q227.52 76.00 227.52 71.60zM252.52 47.50Q252.52 44.00 256.02 44.00L310.20 44.00Q313.70 44.00 313.70 47.50L313.70 47.50Q313.70 51.00 310.20 51.00L256.02 51.00Q252.52 51.00 252.52 47.50zM252.52 63.50Q252.52 60.00 256.02 60.00L315.20 60.00Q318.70 60.00 318.70 63.50L318.70 63.50Q318.70 67.00 315.20 67.00L256.02 67.00Q252.52 67.00 252.52 63.50z"/><path fill-rule="evenodd" d="M350.70 36.10Q350.70 21.70 365.10 21.70L452.48 21.70Q466.88 21.70 466.88 36.10L466.88 46.95Q466.88 53.35 460.48 53.35L380.10 53.35Q375.70 53.35 375.70 57.75L375.70 62.60Q375.70 67.00 380.10 67.00L486.38 67.00Q486.38 67.00 486.38 67.00L486.38 76.00Q486.38 76.00 486.38 76.00L365.10 76.00Q350.70 76.00 350.70 61.60zM375.70 36.30Q375.70 30.70 381.30 30.70L436.28 30.70Q441.88 30.70 441.88 36.30L441.88 38.75Q441.88 44.35 436.28 44.35L381.30 44.35Q375.70 44.35 375.70 38.75z"/><path fill-rule="evenodd" d="M473.88 8.00Q473.88 0.00 481.88 0.00L490.88 0.00Q498.88 0.00 498.88 8.00L498.88 62.60Q498.88 67.00 503.28 67.00L591.84 67.00Q596.34 67.00 596.34 71.50L596.34 71.50Q596.34 76.00 591.84 76.00L473.88 76.00Q473.88 76.00 473.88 76.00z"/></svg>
+<form id="form" hidden>
+  <label for="passwort">Passwort</label>
+  <input id="passwort" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+  <button id="knopf">Öffnen</button>
+</form>
+<p id="meldung" role="status"></p>
+<p id="tipp" hidden>Tipp: Zuerst im Menü des Browsers „Zum Home-Bildschirm“ wählen und Tobel dann über das neue Symbol öffnen. Das Passwort brauchst du nur dort.</p>
+<script src="oeffnen.js"></script>
+</body>
+</html>
