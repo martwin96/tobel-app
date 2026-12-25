@@ -2,7 +2,7 @@
 // Das Gerät merkt sich nur den abgeleiteten Schlüssel (nicht auslesbar), nie das Passwort.
 {
   const RUNDEN = 600000, $ = (id) => document.getElementById(id);
-  const ART = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', ico: 'image/x-icon', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
+  const ART = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', ico: 'image/x-icon', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
   const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
   const merken = (mode, fn) => new Promise((ok, no) => {
     const r = indexedDB.open('tobel-schluessel', 1);
